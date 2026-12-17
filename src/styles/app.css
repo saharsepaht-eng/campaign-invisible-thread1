@@ -1,0 +1,85 @@
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 120;
+  top: 10px;
+  right: 12px;
+  padding: 9px 14px;
+  color: #fff;
+  background: #293138;
+  border-radius: 999px;
+  transform: translateY(-160%);
+  transition: transform .2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+
+.navigation-tools { display: flex; align-items: center; gap: 14px; }
+.mode-toggle {
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border: 1px solid #dfe5e6;
+  border-radius: 999px;
+  color: #526b76;
+  background: rgba(255,255,255,.82);
+  font-size: .68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.mode-toggle:hover, .mode-toggle[aria-pressed="true"], .nav-mode-toggle:hover, .nav-mode-toggle[aria-pressed="true"] { background: #edf1f2; border-color: #bd806b; }
+.nav-mode-toggle { display: none; width: 100%; margin-top: 8px; padding: 9px 5px; border: 1px solid #dfe5e6; border-radius: 999px; background: #fff; color: #526b76; font-size: .75rem; font-weight: 700; justify-content: center; }
+
+.story-main { position: relative; }
+.master-thread {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  overflow: visible;
+  opacity: .9;
+}
+.master-thread .thread-path {
+  fill: none;
+  stroke: url(#threadGradient);
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dashoffset .16s linear;
+}
+.master-thread .thread-branch { fill: none; stroke: #bd806b; stroke-width: 1.2; stroke-linecap: round; opacity: .32; }
+.master-thread .thread-node { fill: #fcfcfa; stroke: #bd806b; stroke-width: 2; }
+.master-thread .thread-node-core { fill: #bd806b; }
+
+html.reading-mode .reveal { opacity: 1 !important; transform: none !important; }
+html.reading-mode .master-thread { opacity: .32; }
+html.reading-mode *, html.reading-mode *::before, html.reading-mode *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+}
+html.reading-mode { scroll-behavior: auto !important; }
+
+@media (max-width: 1120px) {
+  .navigation-tools { gap: 8px; }
+  .mode-toggle { display: none; }
+}
+@media (max-width: 760px) {
+  .nav-mode-toggle { display: flex; }
+  .navigation-tools { margin-right: auto; }
+  .progress-wrap { min-width: 105px; }
+  .master-thread { opacity: .55; }
+  .master-thread .thread-path { stroke-width: 2.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .master-thread .thread-path { stroke-dashoffset: 0 !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
